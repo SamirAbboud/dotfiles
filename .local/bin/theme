@@ -58,7 +58,7 @@ VSCODIUM_DIR="$CONFIG/VSCodium/User"
 WAYBAR_DIR="$CONFIG/waybar"
 SWAYNC_DIR="$CONFIG/swaync"
 ROFI_DIR="$CONFIG/rofi"
-NWG_DOCK_DIR="$CONFIG/nwg-dock-hyprland"
+BLESH_DIR="$CONFIG/blesh"
 
 
 notify() {
@@ -135,6 +135,11 @@ fi
 # 3. Fish
 ln -sfn "$FISH_DIR/themes/$theme.fish" \
          "$FISH_DIR/conf.d/theme.fish"
+
+# 3b. Ble.sh
+mkdir -p "$BLESH_DIR"
+ln -sfn "$BLESH_DIR/themes/$theme.sh" \
+         "$BLESH_DIR/theme.sh"
 
 # 4. Starship
 ln -sfn "$STARSHIP_DIR/themes/$theme.toml" \
