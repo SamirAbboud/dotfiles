@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 if [ $# -ne 1 ]; then
-    echo "Error: A value must be provided."
+    echo "Error: A value must be provided (e.g., 5%+ or 5%-)."
     exit 1
 fi
 
-brightnessctl s $1
+brightnessctl s "$1"
 
 CURRENT_BR=$(brightnessctl g)
 MAX_BR=$(brightnessctl m)
@@ -22,7 +22,6 @@ else
     ICON="notification-display-brightness-low"
 fi
 
-# Send notification
-notify-send --app-name $0 --icon $ICON \
-            "Brightness changed": "Current brightness: $BR_PERCENT%" \
-            -h "string:x-canonical-private-synchronous:$0"
+notify-send --app-name "brightness" --icon "$ICON" \
+    "Brightness changed" "Current brightness: ${BR_PERCENT}%" \
+    -h "string:x-canonical-private-synchronous:brightness"

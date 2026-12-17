@@ -1,13 +1,29 @@
 #!/usr/bin/env bash
 
 if [ $# -ne 1 ]; then
-    echo "Error: A value must be provided."
+    echo "Error: A value must be provided (e.g., +5, -5, or mute)."
     exit 1
+fi
+
+if [ "$1" = "mute" ]; then
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
+    MUTED=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+    if [ "$MUTED" = "yes" ]; then
+        notify-send --app-name "volume" --icon "notification-audio-volume-muted" \
+            "Volume muted" "Audio is muted" \
+            -h "string:x-canonical-private-synchronous:volume"
+    else
+        CURRENT_VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk 'NR==1{print $5}' | tr -d '%')
+        notify-send --app-name "volume" --icon "notification-audio-volume-medium" \
+            "Volume unmuted" "Current volume: ${CURRENT_VOL}%" \
+            -h "string:x-canonical-private-synchronous:volume"
+    fi
+    exit 0
 fi
 
 VALUE=$1
 
-CURRENT_VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}' | tr -d '%')
+CURRENT_VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk 'NR==1{print $5}' | tr -d '%')
 NEW_VOL=$((CURRENT_VOL + VALUE))
 
 if [ "$NEW_VOL" -gt 200 ]; then
@@ -16,9 +32,11 @@ elif [ "$NEW_VOL" -lt 0 ]; then
     NEW_VOL=0
 fi
 
-pactl set-sink-volume @DEFAULT_SINK@ ${NEW_VOL}%
+pactl set-sink-volume @DEFAULT_SINK@ "${NEW_VOL}%"
 
-if [ "$NEW_VOL" -gt 70 ]; then
+if [ "$NEW_VOL" -eq 0 ]; then
+    ICON="notification-audio-volume-muted"
+elif [ "$NEW_VOL" -gt 70 ]; then
     ICON="notification-audio-volume-high"
 elif [ "$NEW_VOL" -lt 40 ]; then
     ICON="notification-audio-volume-low"
@@ -26,6 +44,7 @@ else
     ICON="notification-audio-volume-medium"
 fi
 
-notify-send --app-name $0 --icon $ICON \
-            "Volume changed" "Current volume: $NEW_VOL%"  \
-            -h "string:x-canonical-private-synchronous:$0"
+notify-send --app-name "volume" --icon "$ICON" \
+    "Volume changed" "Current volume: ${NEW_VOL}%" \
+    -h "string:x-canonical-private-synchronous:volume"
+
