@@ -47,4 +47,3 @@ fi
 notify-send --app-name "volume" --icon "$ICON" \
     "Volume changed" "Current volume: ${NEW_VOL}%" \
     -h "string:x-canonical-private-synchronous:volume"
-

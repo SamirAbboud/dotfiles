@@ -48,7 +48,7 @@ THEME_FILE="$STATE_DIR/theme"
 CONFIG="$HOME/.config"
 
 STARSHIP_DIR="$CONFIG/starship"
-FISH_DIR="$CONFIG/fish"
+# FISH_DIR="$CONFIG/fish"
 KITTY_DIR="$CONFIG/kitty"
 GTK2_DIR="$CONFIG/gtk-2.0"
 GTK3_DIR="$CONFIG/gtk-3.0"
@@ -133,8 +133,8 @@ if command -v kitty >/dev/null; then
 fi
 
 # 3. Fish
-ln -sfn "$FISH_DIR/themes/$theme.fish" \
-         "$FISH_DIR/conf.d/theme.fish"
+# ln -sfn "$FISH_DIR/themes/$theme.fish" \
+#          "$FISH_DIR/conf.d/theme.fish"
 
 # 3b. Ble.sh
 mkdir -p "$BLESH_DIR"

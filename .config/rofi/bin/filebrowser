@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 
 rofi -show filebrowser \
-     -theme ~/.config/rofi/themes/filebrowser.rasi
+     -no-show-icons \
+     -theme "$HOME/.config/rofi/themes/filebrowser.rasi"

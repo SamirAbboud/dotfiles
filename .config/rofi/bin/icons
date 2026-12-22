@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 selection="$(
-    cat $HOME/.config/rofi/bin/icons.txt \
-    | rofi -dmenu -theme ~/.config/rofi/themes/clipboard.rasi
+    cat "$HOME/.config/rofi/bin/icons.txt" \
+    | rofi -dmenu -theme "$HOME/.config/rofi/themes/clipboard.rasi"
 )"
 
 [ -z "$selection" ] && exit 0

@@ -16,7 +16,7 @@ window {
     enabled:                    true;
     margin:                     5px;
     border-radius:              15px;
-    y-offset:                   -37px;
+    y-offset:                   0px;
     background-color:           @background;
 }
 

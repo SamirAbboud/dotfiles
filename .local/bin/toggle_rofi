@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# A script to toggle rofi based menus. Will execute passed arguments 
+# A script to toggle rofi based menus. Will execute passed arguments
 # If rofi is not running. Else, will kill it
 
 if [ "$#" -lt 1 ]; then
@@ -10,11 +10,34 @@ fi
 script_name=$(realpath "$0")
 args="$*"
 
+set_rofi_anim() {
+    local anim="slide"
+
+    case "$args" in
+        */drun*|*/run*)
+            anim="slide left"
+            ;;
+        */logout*)
+            anim="slide right"
+            ;;
+        */filebrowser*)
+            anim="slide top"
+            ;;
+        */clipboard*|*/emoji*|*/icons*)
+            anim="slide"
+            ;;
+    esac
+
+    hyprctl eval "hl.layer_rule({ match = { namespace = \"rofi\" }, animation = \"$anim\" })" >/dev/null 2>&1
+}
+
 if pgrep -af "$script_name" | grep -v "$args" ; then
     pkill -x rofi
+    set_rofi_anim
     "$@"
 elif pgrep -x rofi > /dev/null; then
     pkill -x rofi
 else
+    set_rofi_anim
     "$@"
 fi
