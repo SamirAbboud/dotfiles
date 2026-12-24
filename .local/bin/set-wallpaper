@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+PIC="$1"
+[ -z "$PIC" ] && exit 1
+
+if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    awww img --transition-type grow --transition-pos center "$PIC"
+else
+    xwallpaper --zoom "$PIC"
+fi
