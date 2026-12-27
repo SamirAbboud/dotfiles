@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+STATE="$HOME/.local/state/dpi"
+mkdir -p "$(dirname "$STATE")"
+
+CURRENT=$(xrdb -query | awk '/Xft.dpi/ {print $2}')
+
+if [ "$CURRENT" = "106" ]; then
+  NEXT=96
+  MSG="Switched to Default (96 DPI)"
+else
+  NEXT=106
+  MSG="Switched to 106 DPI (1.1x)"
+fi
+
+echo "$NEXT" > "$STATE"
+echo "Xft.dpi: $NEXT" | xrdb -merge
+notify-send "Display Scale" "$MSG"
